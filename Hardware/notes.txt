@@ -1,0 +1,2 @@
+Utiliza display OLED 0.96' com comunicação I2C, Teclado matricial de 12 teclas e Arduino Mega 2560. 
+Também usa 7 resistores e leds, além de um botão com resistor 10k.
