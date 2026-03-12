@@ -171,6 +171,18 @@ void setup(){
 
 void loop(){
 
+  if(((millis()-timer_tela) > tempo_tela) && !off_tela) {
+    off_tela = 1;
+    drawClear();
+    digitalWrite(AMARELO, LOW);
+    digitalWrite(VERMELHO_1, LOW);
+    digitalWrite(VERMELHO_2, LOW);
+    digitalWrite(VERMELHO_3, LOW);
+    digitalWrite(VERDE_1, LOW);
+    digitalWrite(VERDE_2, LOW);
+    digitalWrite(VERDE_3, LOW);
+  }
+
   char b = teclado.getKey();
   if (!b) {
     unsigned long prev = millis();
@@ -180,10 +192,15 @@ void loop(){
   }
 
   if (morto) {
-    if (b=='U')
-      morto=morrendo=falhas=sucessos=modNum=0, saveFlags(), HP=HPMAX, writeInt(HPADDR, HP), modStr[0]=modStr[1]=modStr[2]=' ', confirma(' ');
-    else
-      return;
+    if (b) {
+      computeLeds();
+      draw();
+      timer_tela = millis();
+      off_tela = 0;
+      if (b=='U')
+        morto=morrendo=falhas=sucessos=modNum=0, saveFlags(), HP=HPMAX, writeInt(HPADDR, HP), modStr[0]=modStr[1]=modStr[2]=' ', confirma(' ');
+    }
+    return;
   }
 
   if (b) {
@@ -237,18 +254,6 @@ void loop(){
     timer_tela = millis();
     off_tela = 0;
 
-  }
-  
-  if(((millis()-timer_tela) > tempo_tela) && !off_tela) {
-    off_tela = 1;
-    drawClear();
-    digitalWrite(AMARELO, LOW);
-    digitalWrite(VERMELHO_1, LOW);
-    digitalWrite(VERMELHO_2, LOW);
-    digitalWrite(VERMELHO_3, LOW);
-    digitalWrite(VERDE_1, LOW);
-    digitalWrite(VERDE_2, LOW);
-    digitalWrite(VERDE_3, LOW);
   }
 }
 
